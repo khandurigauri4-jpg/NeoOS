@@ -1,0 +1,26 @@
+/* Google Font */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    color:white;
+
+    background:
+    radial-gradient(circle at top left,#2d1b69 0%,transparent 30%),
+    radial-gradient(circle at top right,#0f4c81 0%,transparent 25%),
+    #060816;
+
+    overflow-x:hidden;
+
+}

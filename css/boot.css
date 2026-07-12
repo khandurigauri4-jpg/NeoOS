@@ -1,0 +1,127 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#09090f;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    color:white;
+
+}
+
+.boot-bg{
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    background:radial-gradient(circle,#8b5cf650,transparent 70%);
+
+    filter:blur(80px);
+
+}
+
+.boot-card{
+
+    width:500px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:25px;
+
+    padding:50px;
+
+    text-align:center;
+
+    z-index:10;
+
+}
+
+.boot-logo{
+
+    font-size:45px;
+
+    color:#8b5cf6;
+
+    margin-bottom:20px;
+
+}
+
+.boot-logo h1{
+
+    font-size:38px;
+
+    margin-top:10px;
+
+}
+
+.boot-card h2{
+
+    font-weight:500;
+
+    margin-bottom:35px;
+
+}
+
+.progress-container{
+
+    width:100%;
+
+    height:12px;
+
+    background:#1f1f28;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(to right,#8b5cf6,#4f46e5);
+
+    transition:.2s;
+
+}
+
+#percentage{
+
+    margin-top:15px;
+
+    color:#b8b8c7;
+
+}
+
+.tasks{
+
+    margin-top:35px;
+
+    text-align:left;
+
+    line-height:35px;
+
+    color:#d1d5db;
+
+}

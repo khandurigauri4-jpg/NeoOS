@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>NeoOS Desktop</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="css/style.css">
+
+<link rel="stylesheet"
+href="css/desktop.css">
+
+</head>
+
+<body>
+
+<div class="desktop">
+
+    <div class="wallpaper-overlay"></div>
+
+    <!-- Desktop Icons -->
+
+    <div class="desktop-icons">
+
+        <div class="desktop-icon">
+
+            <i class="fa-solid fa-note-sticky"></i>
+
+            <span>Notes</span>
+
+        </div>
+
+        <div class="desktop-icon">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            <span>Calculator</span>
+
+        </div>
+
+        <div class="desktop-icon">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <span>Files</span>
+
+        </div>
+
+        
+
+        <div class="desktop-icon">
+
+            <i class="fa-solid fa-terminal"></i>
+
+            <span>Terminal</span>
+
+        </div>
+
+    </div>
+    <!-- Start Menu -->
+
+<div class="start-menu" id="startMenu">
+
+    <div class="menu-header">
+
+        <h2>NeoOS</h2>
+
+        <p>Welcome back 👋</p>
+
+    </div>
+
+    <div class="menu-apps">
+
+        <div class="menu-app" id="openNotes">
+            <i class="fa-solid fa-note-sticky"></i>
+            <span>Notes</span>
+        </div>
+
+        <div class="menu-app" id="openCalculator">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Calculator</span>
+        </div>
+
+        <div class="menu-app" id="openExplorer">
+            <i class="fa-solid fa-folder"></i>
+            <span>Files</span>
+        </div>
+
+        
+
+        <div class="menu-app" id="openTerminal">
+            <i class="fa-solid fa-terminal"></i>
+            <span>Terminal</span>
+        </div>
+
+        <div class="menu-app" id="openSettings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Taskbar -->
+
+    <div class="taskbar">
+
+        <button class="start-btn">
+
+            <i class="fa-solid fa-cube"></i>
+
+        </button>
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+            type="text"
+            placeholder="Search NeoOS">
+
+        </div>
+
+        <div class="taskbar-apps">
+
+            <i class="fa-solid fa-note-sticky"></i>
+
+            <i class="fa-solid fa-folder"></i>
+
+            <i class="fa-solid fa-image"></i>
+
+            <i class="fa-solid fa-gear"></i>
+
+        </div>
+
+        <div class="clock"
+        id="clock">
+
+            12:00 PM
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= NOTES WINDOW ================= -->
+
+<div class="window notes-window" id="notesWindow">
+
+    <!-- Header -->
+
+    <div class="window-header">
+
+        <div class="window-title">
+
+            <i class="fa-solid fa-note-sticky"></i>
+
+            <span>Notes</span>
+
+        </div>
+
+        <div class="window-controls">
+
+            <button class="minimize-btn">
+
+                <i class="fa-solid fa-minus"></i>
+
+            </button>
+
+            <button class="maximize-btn">
+
+                <i class="fa-regular fa-square"></i>
+
+            </button>
+
+            <button class="close-btn" id="closeNotes">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Body -->
+
+    <div class="notes-body">
+
+        <textarea
+            id="notesArea"
+            placeholder="Start writing your ideas here..."></textarea>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="notes-footer">
+
+        <span id="charCount">
+
+            Characters : 0
+
+        </span>
+
+        <div>
+
+            <button id="clearNotes">
+
+                Clear
+
+            </button>
+
+            <button id="saveNotes">
+
+                Save
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= CALCULATOR WINDOW ================= -->
+
+<div class="window calculator-window" id="calculatorWindow">
+
+    <div class="window-header">
+
+        <div class="window-title">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            <span>Calculator</span>
+
+        </div>
+
+        <div class="window-controls">
+
+            <button class="minimize-btn">
+
+                <i class="fa-solid fa-minus"></i>
+
+            </button>
+
+            <button class="maximize-btn">
+
+                <i class="fa-regular fa-square"></i>
+
+            </button>
+
+            <button class="close-btn" id="closeCalculator">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="calculator-body">
+
+        <input
+        type="text"
+        id="calcDisplay"
+        readonly>
+
+        <div class="calculator-grid">
+
+    <button data-value="AC">AC</button>
+    <button data-value="DEL">DEL</button>
+    <button data-value="%">%</button>
+    <button data-value="/">÷</button>
+
+    <button data-value="7">7</button>
+    <button data-value="8">8</button>
+    <button data-value="9">9</button>
+    <button data-value="*">×</button>
+
+    <button data-value="4">4</button>
+    <button data-value="5">5</button>
+    <button data-value="6">6</button>
+    <button data-value="-">−</button>
+
+    <button data-value="1">1</button>
+    <button data-value="2">2</button>
+    <button data-value="3">3</button>
+    <button data-value="+">+</button>
+
+    <button data-value="0">0</button>
+    <button data-value=".">.</button>
+    <button data-value="=" class="equal-btn">=</button>
+
+</div>
+
+    </div>
+
+</div>
+<!-- ================= SETTINGS WINDOW ================= -->
+
+<div class="window settings-window" id="settingsWindow">
+
+    <div class="window-header">
+
+        <div class="window-title">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+        </div>
+
+        <div class="window-controls">
+
+            <button class="minimize-btn">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+
+            <button class="maximize-btn">
+                <i class="fa-regular fa-square"></i>
+            </button>
+
+            <button class="close-btn" id="closeSettings">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="settings-body">
+
+        <div class="settings-card profile-card">
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+        <h3>Profile</h3>
+
+    </div>
+
+    <div class="profile-form">
+
+        <label>Full Name</label>
+
+        <input
+        type="text"
+        id="profileName"
+        placeholder="Enter your full name">
+
+        <label>Username</label>
+
+        <input
+        type="text"
+        id="profileUsername"
+        placeholder="Choose a username">
+
+        <label>Email</label>
+
+        <input
+        type="email"
+        id="profileEmail"
+        placeholder="Enter your email">
+
+        <div class="profile-buttons">
+
+            <button id="resetProfile">
+
+                Reset
+
+            </button>
+
+            <button id="saveProfile">
+
+                Save Profile
+
+            </button>
+
+        </div>
+
+        <p id="profileMessage"></p>
+
+    </div>
+
+</div>
+
+        <div class="settings-card appearance-card">
+
+    <div class="appearance-header">
+
+        <i class="fa-solid fa-palette"></i>
+
+        <div>
+
+            <h3>Appearance</h3>
+
+            <p>Choose an accent color for NeoOS</p>
+
+        </div>
+
+    </div>
+
+    <div class="theme-options">
+
+        <button class="theme-btn" data-color="#7c3aed">💜 Purple</button>
+
+        <button class="theme-btn" data-color="#2563eb">💙 Blue</button>
+
+        <button class="theme-btn" data-color="#ec4899">💖 Pink</button>
+
+        <button class="theme-btn" data-color="#22c55e">💚 Green</button>
+
+    </div>
+
+</div>
+
+    
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+<div class="settings-card notifications-card">
+
+    <div class="appearance-header">
+
+        <i class="fa-solid fa-bell"></i>
+
+        <div>
+
+            <h3>Notifications</h3>
+
+            <p>Manage NeoOS notifications</p>
+
+        </div>
+
+    </div>
+
+    <div class="notification-options">
+
+        <label class="switch-row">
+
+            <span>Enable Desktop Notifications</span>
+
+            <input type="checkbox" id="desktopNotifications">
+
+        </label>
+
+        <label class="switch-row">
+
+            <span>Enable Sound Effects</span>
+
+            <input type="checkbox" id="soundNotifications">
+
+        </label>
+
+        <label class="switch-row">
+
+            <span>Show Welcome Message</span>
+
+            <input type="checkbox" id="welcomeNotifications">
+
+        </label>
+
+    </div>
+
+</div>
+
+        <!-- ================= PRIVACY ================= -->
+
+<div class="settings-card privacy-card">
+
+    <div class="appearance-header">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <h3>Privacy</h3>
+
+            <p>Manage your privacy settings</p>
+
+        </div>
+
+    </div>
+
+    <div class="privacy-options">
+
+        <label class="switch-row">
+
+            <span>Remember Login</span>
+
+            <input type="checkbox" id="rememberLogin">
+
+        </label>
+
+        <label class="switch-row">
+
+            <span>Share Anonymous Usage Data</span>
+
+            <input type="checkbox" id="shareData">
+
+        </label>
+
+        <label class="switch-row">
+
+            <span>Clear Notes on Logout</span>
+
+            <input type="checkbox" id="clearNotes">
+
+        </label>
+
+        <label class="switch-row">
+
+            <span>Lock Settings with Password</span>
+
+            <button class="coming-soon-btn">Coming Soon</button>
+
+        </label>
+
+    </div>
+
+</div>
+
+        <!-- ================= ABOUT NEOOS ================= -->
+
+<div class="settings-card about-card">
+
+    <div class="appearance-header">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+
+            <h3>About NeoOS</h3>
+
+            <p>System Information</p>
+
+        </div>
+
+    </div>
+
+    <div class="about-info">
+
+        <div class="about-row">
+            <span>Version</span>
+            <span>NeoOS v1.0</span>
+        </div>
+
+        <div class="about-row">
+            <span>Developer</span>
+            <span>Gauri Khanduri</span>
+        </div>
+
+        <div class="about-row">
+            <span>Built With</span>
+            <span>HTML • CSS • JavaScript</span>
+        </div>
+
+        <div class="about-row">
+            <span>Browser</span>
+            <span id="browserName"></span>
+        </div>
+
+        <div class="about-row">
+            <span>Local Storage</span>
+            <span id="storageStatus"></span>
+        </div>
+
+        <div class="about-row">
+            <span>Date</span>
+            <span id="currentDate"></span>
+        </div>
+
+        <div class="about-row">
+            <span>Time</span>
+            <span id="currentTime"></span>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+<!-- ================= FILE EXPLORER ================= -->
+
+<div class="window explorer-window" id="explorerWindow">
+
+    <div class="window-header">
+
+        <div class="window-title">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <span>File Explorer</span>
+
+        </div>
+
+        <div class="window-controls">
+
+            <button class="minimize-btn">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+
+            <button class="maximize-btn">
+                <i class="fa-regular fa-square"></i>
+            </button>
+
+            <button class="close-btn" id="closeExplorer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="explorer-body">
+
+        <!-- Sidebar -->
+
+        <div class="explorer-sidebar">
+
+            <h3>Quick Access</h3>
+
+            <div class="sidebar-item">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <span>Documents</span>
+
+            </div>
+
+            <div class="sidebar-item">
+
+                <i class="fa-solid fa-download"></i>
+
+                <span>Downloads</span>
+
+            </div>
+
+            <div class="sidebar-item">
+
+                <i class="fa-solid fa-image"></i>
+
+                <span>Pictures</span>
+
+            </div>
+
+            <div class="sidebar-item">
+
+                <i class="fa-solid fa-music"></i>
+
+                <span>Music</span>
+
+            </div>
+
+        </div>
+
+        <!-- Main Area -->
+
+        <div class="explorer-content">
+
+    <div class="explorer-topbar">
+
+        <button id="backExplorer" class="back-btn" style="display:none;">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </button>
+
+        <h2 id="explorerTitle">Folders</h2>
+
+    </div>
+
+    <div class="folder-grid" id="explorerGrid">
+
+        <div class="folder-card" data-folder="Documents">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <p>Documents</p>
+
+        </div>
+
+        <div class="folder-card" data-folder="Downloads">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <p>Downloads</p>
+
+        </div>
+
+        <div class="folder-card" data-folder="Pictures">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <p>Pictures</p>
+
+        </div>
+
+        <div class="folder-card" data-folder="Music">
+
+            <i class="fa-solid fa-folder"></i>
+
+            <p>Music</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+<!-- ================= TERMINAL ================= -->
+
+<div class="window terminal-window" id="terminalWindow">
+
+    <div class="window-header">
+
+        <div class="window-title">
+            <i class="fa-solid fa-terminal"></i>
+            <span>Terminal</span>
+        </div>
+
+        <div class="window-controls">
+
+            <button class="minimize-btn">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+
+            <button class="maximize-btn">
+                <i class="fa-regular fa-square"></i>
+            </button>
+
+            <button class="close-btn" id="closeTerminal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="terminal-body" id="terminalBody">
+
+        <div class="terminal-output" id="terminalOutput">
+
+            <div>NeoOS Terminal v1.0</div>
+            <div>Type <b>help</b> to view commands.</div>
+
+        </div>
+
+        <div class="terminal-input-line">
+
+            <span class="prompt">gauri@neoos:~$</span>
+
+            <input
+                type="text"
+                id="terminalInput"
+                autocomplete="off">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/desktop.js"></script>
+
+</body>
+
+</html>
