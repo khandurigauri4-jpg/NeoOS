@@ -1,59 +1,24 @@
-# NeoOS Backend API (Core implementation)
+# NeoOS Backend
 
-This ZIP preserves the original frontend files and adds the backend API.
-
-## Included API features
-- Local MongoDB connection using Mongoose
-- Signup and login with bcrypt password hashing + JWT
-- Authenticated user profile get/update
-- Notes CRUD, pinning via field, soft-delete trash and restore
-- User settings persistence (JSON object)
-- File upload (20 MB limit), list, download, rename, soft-delete, permanent purge
-- Search across user's notes and file names
-- Central 404/error handling and CORS
-
-**Important:** Backend APIs are implemented, but the original frontend UI is not yet wired to call them. Frontend appearance is unchanged.
+## Prerequisites
+- Node.js 18+
+- MongoDB Community Server running locally (default: `mongodb://127.0.0.1:27017`)
 
 ## Setup
-1. Install MongoDB Community Server and start the local MongoDB service.
-2. In this `backend` folder run:
-   `cp .env.example .env`
-3. Edit `.env`, set a long random `JWT_SECRET`, and keep:
-   `MONGO_URI=mongodb://127.0.0.1:27017/neoos`
-   `PORT=5001`
-4. Run:
-   `npm install`
-   `npm run dev`
+1. In this folder, copy `.env.example` to `.env`.
+2. Replace `JWT_SECRET` with a random string at least 32 characters long.
+3. Run `npm install`.
+4. Run `npm run dev` (or `npm start`).
+5. Verify `http://127.0.0.1:5001/api/health`.
 
-Health endpoint: `http://localhost:5001/api/health`
+The API uses port 5001 by default. If it is already in use, a previous backend instance may already be running; do not launch a second copy. Uploaded files are stored locally in `uploads/` and metadata in MongoDB. The upload limit is 20 MB per file.
 
-## Authentication
-Send the token returned by signup/login in:
-`Authorization: Bearer <token>`
-
-## Endpoints
-### Public
-- `GET /api/health`
-- `POST /api/auth/signup` JSON `{name,email,password}`
-- `POST /api/auth/login` JSON `{email,password}`
-
-### Authenticated
-- `GET /api/auth/me`
-- `GET/PUT /api/profile`
-- `GET/POST /api/notes`
-- `PUT/DELETE /api/notes/:id`
-- `GET /api/notes/trash`
-- `PATCH /api/notes/:id/restore`
-- `GET/PUT /api/settings`
-- `GET /api/files`
-- `POST /api/files/upload` multipart field `file`
-- `GET /api/files/:id/download`
-- `PATCH /api/files/:id/rename` JSON `{name}`
-- `DELETE /api/files/:id` (soft delete)
-- `DELETE /api/files/:id/purge` (permanent removal)
+## API
+- `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me`
+- `GET/PUT /api/profile`, `GET/PUT /api/settings`
+- `GET/POST/PUT/DELETE /api/notes`, `GET /api/notes/trash`, `PATCH /api/notes/:id/restore`
+- `GET/POST /api/files`, `GET /api/files/trash`, `POST /api/files/upload`, `GET /api/files/:id/download`, `PATCH /api/files/:id/rename`, `DELETE /api/files/:id`, `PATCH /api/files/:id/restore`, `DELETE /api/files/:id/purge`
 - `GET /api/search?q=...`
+- `GET /api/health`
 
-For all authenticated requests include `Authorization: Bearer <token>`.
-
-## Frontend integration
-The frontend currently uses its existing browser storage and is not automatically connected to these APIs yet. Wire the existing login/signup and app modules to these endpoints in a separate integration phase; the visual UI should remain the same.
+All endpoints except health and auth signup/login require a Bearer token.

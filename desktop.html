@@ -116,6 +116,10 @@ href="css/desktop.css">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
         </div>
+        <div class="menu-app" id="neoLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Sign Out</span>
+        </div>
 
     </div>
 
@@ -531,7 +535,7 @@ href="css/desktop.css">
 
             <span>Clear Notes on Logout</span>
 
-            <input type="checkbox" id="clearNotes">
+            <input type="checkbox" id="clearNotesOnLogout">
 
         </label>
 
@@ -689,6 +693,10 @@ href="css/desktop.css">
 
     <div class="explorer-topbar">
 
+        <button id="uploadFileButton" type="button" class="back-btn">Upload File</button>
+        <input id="uploadFileInput" type="file" hidden>
+        <button id="refreshFilesButton" type="button" class="back-btn">Refresh</button>
+        <button id="toggleFileTrash" type="button" class="back-btn">Trash</button>
         <button id="backExplorer" class="back-btn" style="display:none;">
 
             <i class="fa-solid fa-arrow-left"></i>
@@ -736,6 +744,8 @@ href="css/desktop.css">
         </div>
 
     </div>
+
+    <div class="folder-grid" id="cloudFilesGrid" aria-live="polite"></div>
 
 </div>
 

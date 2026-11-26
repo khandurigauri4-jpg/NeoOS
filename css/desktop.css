@@ -1216,3 +1216,22 @@ font-weight:600;
     font-weight:600;
 
 }
+/* Backend File Manager cards */
+.cloud-file-card { position: relative; display:flex; flex-direction:column; align-items:center; gap:8px; min-width:150px; }
+.cloud-file-card > p { max-width:160px; overflow-wrap:anywhere; text-align:center; }
+.cloud-file-card small { opacity:.75; }
+.cloud-file-actions { display:flex; gap:5px; flex-wrap:wrap; justify-content:center; }
+.cloud-file-actions button { border:1px solid rgba(255,255,255,.18); border-radius:6px; padding:5px 8px; background:rgba(255,255,255,.08); color:inherit; cursor:pointer; font-size:11px; }
+.cloud-file-actions button:hover { background:var(--accent-color, #7c3aed); }
+.cloud-file-status { width:100%; padding:12px; opacity:.8; }
+#uploadFileButton:disabled { opacity:.6; cursor:wait; }
+
+/* ===== NeoOS Desktop Wallpaper ===== */
+
+body {
+    background-image: url("../assets/wallpapers/neoos-wallpaper.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}

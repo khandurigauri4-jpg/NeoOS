@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+# Local environment
+backend/.env
+backend/node_modules/
+backend/uploads/*
+!backend/uploads/.gitkeep

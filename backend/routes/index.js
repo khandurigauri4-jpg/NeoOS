@@ -28,10 +28,12 @@ router.get('/settings', auth, settings.get);
 router.put('/settings', auth, settings.save);
 
 router.get('/files', auth, files.list);
+router.get('/files/trash', auth, files.trash);
 router.post('/files/upload', auth, upload.single('file'), files.upload);
 router.get('/files/:id/download', auth, files.download);
 router.patch('/files/:id/rename', auth, files.rename);
 router.delete('/files/:id', auth, files.remove);
+router.patch('/files/:id/restore', auth, files.restore);
 router.delete('/files/:id/purge', auth, files.purge);
 
 router.get('/search', auth, search.search);

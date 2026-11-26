@@ -331,3 +331,11 @@ body{
     font-weight:600;
 
 }
+/* Auth page scroll and form switch visibility fix */
+html { min-height: 100%; }
+body { min-height: 100vh; height: auto; overflow-x: hidden; overflow-y: auto; align-items: center; }
+.auth-container { min-height: 100vh; height: auto; padding: 32px 16px; box-sizing: border-box; }
+.auth-card { box-sizing: border-box; max-width: 100%; margin: auto; }
+.switch-text { display: block !important; visibility: visible !important; opacity: 1 !important; margin: 24px 0 0 !important; padding-bottom: 4px; }
+.switch-text a { cursor: pointer; }
+@media (max-width: 600px) { body { align-items: flex-start; } .auth-container { padding: 18px 12px; } .auth-card { width: 100%; padding: 28px 22px; border-radius: 22px; } .auth-card h1 { font-size: 32px; } }

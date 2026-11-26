@@ -256,7 +256,7 @@ document.getElementById("soundNotifications");
 const welcomeNotifications =
 document.getElementById("welcomeNotifications");
 
-async function loadBackendSettings(){try{const r=await NeoOSAPI.get('/settings'),v=r.settings||{};for(const k of ['desktopNotifications','soundNotifications','welcomeNotifications','rememberLogin','shareData','clearNotes'])if(typeof v[k]==='boolean'){const el=document.getElementById(k);if(el)el.checked=v[k];localStorage.setItem(k,String(v[k]))}if(v.accent){document.documentElement.style.setProperty('--accent-color',v.accent);localStorage.setItem('neoAccent',v.accent)}}catch(e){console.warn('Settings API unavailable:',e.message)}}
+async function loadBackendSettings(){try{const r=await NeoOSAPI.get('/settings'),v=r.settings||{};for(const k of ['desktopNotifications','soundNotifications','welcomeNotifications','rememberLogin','shareData','clearNotes'])if(typeof v[k]==='boolean'){const el=document.getElementById(k==='clearNotes'?'clearNotesOnLogout':k);if(el)el.checked=v[k];localStorage.setItem(k,String(v[k]))}if(v.accent){document.documentElement.style.setProperty('--accent-color',v.accent);localStorage.setItem('neoAccent',v.accent)}}catch(e){console.warn('Settings API unavailable:',e.message)}}
 async function syncSetting(key,value){try{const r=await NeoOSAPI.get('/settings'),v=r.settings||{};v[key]=value;await NeoOSAPI.put('/settings',v)}catch(e){console.warn('Settings save failed:',e.message)}}
 loadBackendSettings();
 // ---------- LOAD SAVED SETTINGS ----------
@@ -307,7 +307,7 @@ const rememberLogin = document.getElementById("rememberLogin");
 
 const shareData = document.getElementById("shareData");
 
-const clearNotes = document.getElementById("clearNotes");
+const clearNotesSetting = document.getElementById("clearNotesOnLogout");
 
 // ---------- LOAD SAVED SETTINGS ----------
 
@@ -317,7 +317,7 @@ localStorage.getItem("rememberLogin") === "true";
 shareData.checked =
 localStorage.getItem("shareData") === "true";
 
-clearNotes.checked =
+clearNotesSetting.checked =
 localStorage.getItem("clearNotes") === "true";
 
 // ---------- SAVE SETTINGS ----------
@@ -342,13 +342,13 @@ shareData.addEventListener("change",()=>{
 
 });
 
-clearNotes.addEventListener("change",()=>{
+clearNotesSetting.addEventListener("change",()=>{
 
     localStorage.setItem(
         "clearNotes",
-        clearNotes.checked
+        clearNotesSetting.checked
     );
-    syncSetting('clearNotes', clearNotes.checked);
+    syncSetting('clearNotes', clearNotesSetting.checked);
 
 });
 // ================= ABOUT =================
@@ -679,3 +679,46 @@ function runCommand(cmd){
 
 }
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='q'){NeoOSAPI.logout();location.href='login.html'}});
+
+// ===== Backend-powered File Manager =====
+const cloudFilesGrid = document.getElementById('cloudFilesGrid');
+const uploadFileButton = document.getElementById('uploadFileButton');
+const uploadFileInput = document.getElementById('uploadFileInput');
+const refreshFilesButton = document.getElementById('refreshFilesButton');
+const toggleFileTrash = document.getElementById('toggleFileTrash');
+let showingFileTrash = false;
+function readableSize(bytes) { if (!bytes) return '0 B'; const units = ['B','KB','MB','GB']; let n = bytes, i = 0; while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; } return `${n.toFixed(i ? 1 : 0)} ${units[i]}`; }
+async function loadCloudFiles() {
+  if (!cloudFilesGrid) return;
+  cloudFilesGrid.innerHTML = '<p class="cloud-file-status">Loading files…</p>';
+  try {
+    const result = await NeoOSAPI.get(showingFileTrash ? '/files/trash' : '/files');
+    const list = result.files || []; cloudFilesGrid.innerHTML = '';
+    if (!list.length) { cloudFilesGrid.innerHTML = `<p class="cloud-file-status">${showingFileTrash ? 'Trash is empty.' : 'No uploaded files yet. Use Upload File to add files to your account.'}</p>`; return; }
+    list.forEach(file => {
+      const card = document.createElement('div'); card.className = 'folder-card cloud-file-card';
+      const icon = document.createElement('i'); icon.className = showingFileTrash ? 'fa-solid fa-trash-can' : 'fa-solid fa-file-arrow-down';
+      const name = document.createElement('p'); name.textContent = file.originalName; name.title = file.originalName;
+      const size = document.createElement('small'); size.textContent = readableSize(file.size);
+      const actions = document.createElement('div'); actions.className = 'cloud-file-actions';
+      const makeAction = (label, fn) => { const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.appendChild(b); };
+      if (!showingFileTrash) {
+        makeAction('Download', async () => { try { const r = await fetch(`${NEOOS_API_BASE}/files/${file._id}/download`, { headers: { Authorization: `Bearer ${NeoOSAPI.token()}` } }); if (!r.ok) { let d={}; try{d=await r.json()}catch(_){} throw new Error(d.message||'Download failed'); } const blob=await r.blob(); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=file.originalName; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); } catch(e) { alert(e.message); } });
+        makeAction('Rename', async () => { const next=prompt('Enter a new file name:',file.originalName); if(!next || !next.trim()) return; try { await NeoOSAPI.patch(`/files/${file._id}/rename`,{name:next.trim()}); await loadCloudFiles(); } catch(e){alert('Rename failed: '+e.message);} });
+        makeAction('Delete', async () => { if(!confirm(`Move ${file.originalName} to Trash?`)) return; try { await NeoOSAPI.delete(`/files/${file._id}`); await loadCloudFiles(); } catch(e){alert('Delete failed: '+e.message);} });
+      } else {
+        makeAction('Restore', async () => { try { await NeoOSAPI.patch(`/files/${file._id}/restore`,{}); await loadCloudFiles(); } catch(e){alert('Restore failed: '+e.message);} });
+        makeAction('Purge', async () => { if(!confirm(`Permanently delete ${file.originalName}? This cannot be undone.`))return;try{await NeoOSAPI.delete(`/files/${file._id}/purge`);await loadCloudFiles()}catch(e){alert('Delete failed: '+e.message)} });
+      }
+      card.append(icon,name,size,actions); cloudFilesGrid.appendChild(card);
+    });
+  } catch(e) { cloudFilesGrid.innerHTML = ''; const error=document.createElement('p'); error.className='cloud-file-status'; error.textContent='Files unavailable: '+e.message; cloudFilesGrid.appendChild(error); }
+}
+if (uploadFileButton && uploadFileInput) { uploadFileButton.addEventListener('click',()=>uploadFileInput.click()); uploadFileInput.addEventListener('change',async()=>{const file=uploadFileInput.files && uploadFileInput.files[0]; if(!file)return; if(file.size>20*1024*1024){alert('File exceeds 20 MB upload limit.');uploadFileInput.value='';return;} const form=new FormData();form.append('file',file);uploadFileButton.disabled=true;uploadFileButton.textContent='Uploading…';try{await NeoOSAPI.request('/files/upload',{method:'POST',body:form});showingFileTrash=false;if(toggleFileTrash)toggleFileTrash.textContent='Trash';await loadCloudFiles();alert('File uploaded successfully.');}catch(e){alert('Upload failed: '+e.message);}finally{uploadFileButton.disabled=false;uploadFileButton.textContent='Upload File';uploadFileInput.value='';}});}
+if(refreshFilesButton) refreshFilesButton.addEventListener('click',loadCloudFiles);
+if(toggleFileTrash) toggleFileTrash.addEventListener('click',()=>{showingFileTrash=!showingFileTrash;toggleFileTrash.textContent=showingFileTrash?'Back to Files':'Trash';if(uploadFileButton)uploadFileButton.style.display=showingFileTrash?'none':'';loadCloudFiles();});
+if(openExplorer) openExplorer.addEventListener('click',loadCloudFiles);
+loadCloudFiles();
+// ===== Sign out =====
+const neoLogout = document.getElementById('neoLogout');
+if (neoLogout) neoLogout.addEventListener('click', async () => { startMenu.classList.remove('show'); if (localStorage.getItem('clearNotes') === 'true') { try { const r=await NeoOSAPI.get('/notes'); for(const n of (r.notes||[])) await NeoOSAPI.delete(`/notes/${n._id}`); } catch(_) {} } NeoOSAPI.logout(); location.href='login.html'; });
