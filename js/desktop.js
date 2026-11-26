@@ -1,3 +1,5 @@
+// Validate backend session; desktop is available only after API login.
+(async()=>{if(!sessionStorage.getItem('neoosToken')){location.replace('login.html');return}try{await NeoOSAPI.get('/auth/me')}catch(e){NeoOSAPI.logout();location.replace('login.html')}})();
 function updateClock(){
 
 const now=new Date();
@@ -27,6 +29,8 @@ setInterval(updateClock,1000);
 const startButton = document.querySelector(".start-btn");
 
 const startMenu = document.getElementById("startMenu");
+const signedInUser=JSON.parse(sessionStorage.getItem("neoosUser")||"{}");
+const welcomeLine=startMenu?.querySelector(".menu-header p"); if(welcomeLine&&signedInUser.name) welcomeLine.textContent="Welcome, "+signedInUser.name+" 👋";
 
 // Open / Close menu
 
@@ -96,69 +100,12 @@ closeNotes.addEventListener("click", () => {
     notesWindow.classList.remove("show");
 
 });
-// ================= NOTES STORAGE =================
-
-const notesArea = document.getElementById("notesArea");
-
-const saveButton = document.getElementById("saveNotes");
-
-const clearButton = document.getElementById("clearNotes");
-
-const charCount = document.getElementById("charCount");
-
-
-// ---------------- LOAD SAVED NOTE ----------------
-
-const savedNote = localStorage.getItem("neoNotes");
-
-if(savedNote){
-
-    notesArea.value = savedNote;
-
-    charCount.textContent =
-        "Characters : " + savedNote.length;
-
-}
-
-
-// ---------------- CHARACTER COUNTER ----------------
-
-notesArea.addEventListener("input",()=>{
-
-    charCount.textContent =
-        "Characters : " + notesArea.value.length;
-
-});
-
-
-// ---------------- SAVE ----------------
-
-saveButton.addEventListener("click",()=>{
-
-    localStorage.setItem(
-
-        "neoNotes",
-
-        notesArea.value
-
-    );
-
-    alert("Notes Saved Successfully!");
-
-});
-
-
-// ---------------- CLEAR ----------------
-
-clearButton.addEventListener("click",()=>{
-
-    notesArea.value="";
-
-    localStorage.removeItem("neoNotes");
-
-    charCount.textContent="Characters : 0";
-
-});
+// ================= NOTES STORAGE (MongoDB) =================
+const notesArea=document.getElementById('notesArea'),saveButton=document.getElementById('saveNotes'),clearButton=document.getElementById('clearNotes'),charCount=document.getElementById('charCount');let currentNoteId=null;
+async function loadNoteFromDB(){try{const r=await NeoOSAPI.get('/notes'),n=(r.notes||[])[0];currentNoteId=n?n._id:null;notesArea.value=n?n.content||'':'';charCount.textContent='Characters : '+notesArea.value.length}catch(e){console.error(e);alert('Notes could not load: '+e.message)}}
+loadNoteFromDB();notesArea.addEventListener('input',()=>charCount.textContent='Characters : '+notesArea.value.length);
+saveButton.addEventListener('click',async()=>{try{const body={title:'My Notes',content:notesArea.value,pinned:false},r=currentNoteId?await NeoOSAPI.put('/notes/'+currentNoteId,body):await NeoOSAPI.post('/notes',body);currentNoteId=r.note._id;alert('Notes saved to MongoDB!')}catch(e){alert('Save failed: '+e.message)}});
+clearButton.addEventListener('click',async()=>{notesArea.value='';charCount.textContent='Characters : 0';if(currentNoteId){try{await NeoOSAPI.delete('/notes/'+currentNoteId);currentNoteId=null}catch(e){alert('Clear failed: '+e.message)}}});
 // ================= CALCULATOR WINDOW =================
 
 const openCalculator = document.getElementById("openCalculator");
@@ -265,50 +212,10 @@ const resetProfile = document.getElementById("resetProfile");
 const profileMessage = document.getElementById("profileMessage");
 
 
-// -------- LOAD DATA --------
-
-profileName.value = localStorage.getItem("neoName") || "";
-
-profileUsername.value = localStorage.getItem("neoUsername") || "";
-
-profileEmail.value = localStorage.getItem("neoEmail") || "";
-
-
-// -------- SAVE --------
-
-saveProfile.addEventListener("click",()=>{
-
-    localStorage.setItem("neoName",profileName.value);
-
-    localStorage.setItem("neoUsername",profileUsername.value);
-
-    localStorage.setItem("neoEmail",profileEmail.value);
-
-    profileMessage.textContent="✅ Profile Saved Successfully";
-
-});
-
-
-// -------- RESET --------
-
-resetProfile.addEventListener("click",()=>{
-
-    profileName.value="";
-
-    profileUsername.value="";
-
-    profileEmail.value="";
-
-    localStorage.removeItem("neoName");
-
-    localStorage.removeItem("neoUsername");
-
-    localStorage.removeItem("neoEmail");
-
-    profileMessage.textContent="Profile Reset";
-
-});
-
+// Profile reads/writes through the backend; username is stored in user settings.
+async function loadProfileAPI(){try{const p=await NeoOSAPI.get('/profile'),sett=await NeoOSAPI.get('/settings');profileName.value=p.profile.name||'';profileEmail.value=p.profile.email||'';profileUsername.value=(sett.settings||{}).username||''}catch(e){profileMessage.textContent='Profile load failed: '+e.message}}
+loadProfileAPI();saveProfile.addEventListener('click',async()=>{try{await NeoOSAPI.put('/profile',{name:profileName.value});const d=await NeoOSAPI.get('/settings'),settings=d.settings||{};settings.username=profileUsername.value;await NeoOSAPI.put('/settings',settings);profileMessage.textContent='✅ Profile saved to database'}catch(e){profileMessage.textContent='Save failed: '+e.message}});
+resetProfile.addEventListener('click',async()=>{profileName.value='';profileUsername.value='';profileEmail.value='';try{await NeoOSAPI.put('/profile',{name:''});const d=await NeoOSAPI.get('/settings'),settings=d.settings||{};settings.username='';await NeoOSAPI.put('/settings',settings);profileMessage.textContent='Profile reset'}catch(e){profileMessage.textContent='Reset failed: '+e.message}});
 // ================= APPEARANCE =================
 
 const themeButtons = document.querySelectorAll(".theme-btn");
@@ -333,6 +240,7 @@ themeButtons.forEach(button=>{
         root.style.setProperty("--accent-color", color);
 
         localStorage.setItem("neoAccent", color);
+        syncSetting("accent",color);
 
     });
 
@@ -348,6 +256,9 @@ document.getElementById("soundNotifications");
 const welcomeNotifications =
 document.getElementById("welcomeNotifications");
 
+async function loadBackendSettings(){try{const r=await NeoOSAPI.get('/settings'),v=r.settings||{};for(const k of ['desktopNotifications','soundNotifications','welcomeNotifications','rememberLogin','shareData','clearNotes'])if(typeof v[k]==='boolean'){const el=document.getElementById(k);if(el)el.checked=v[k];localStorage.setItem(k,String(v[k]))}if(v.accent){document.documentElement.style.setProperty('--accent-color',v.accent);localStorage.setItem('neoAccent',v.accent)}}catch(e){console.warn('Settings API unavailable:',e.message)}}
+async function syncSetting(key,value){try{const r=await NeoOSAPI.get('/settings'),v=r.settings||{};v[key]=value;await NeoOSAPI.put('/settings',v)}catch(e){console.warn('Settings save failed:',e.message)}}
+loadBackendSettings();
 // ---------- LOAD SAVED SETTINGS ----------
 
 desktopNotifications.checked =
@@ -367,6 +278,7 @@ desktopNotifications.addEventListener("change",()=>{
         "desktopNotifications",
         desktopNotifications.checked
     );
+    syncSetting('desktopNotifications', desktopNotifications.checked);
 
 });
 
@@ -376,6 +288,7 @@ soundNotifications.addEventListener("change",()=>{
         "soundNotifications",
         soundNotifications.checked
     );
+    syncSetting('soundNotifications', soundNotifications.checked);
 
 });
 
@@ -385,6 +298,7 @@ welcomeNotifications.addEventListener("change",()=>{
         "welcomeNotifications",
         welcomeNotifications.checked
     );
+    syncSetting('welcomeNotifications', welcomeNotifications.checked);
 
 });
 // ================= PRIVACY =================
@@ -414,6 +328,7 @@ rememberLogin.addEventListener("change",()=>{
         "rememberLogin",
         rememberLogin.checked
     );
+    syncSetting('rememberLogin', rememberLogin.checked);
 
 });
 
@@ -423,6 +338,7 @@ shareData.addEventListener("change",()=>{
         "shareData",
         shareData.checked
     );
+    syncSetting('shareData', shareData.checked);
 
 });
 
@@ -432,6 +348,7 @@ clearNotes.addEventListener("change",()=>{
         "clearNotes",
         clearNotes.checked
     );
+    syncSetting('clearNotes', clearNotes.checked);
 
 });
 // ================= ABOUT =================
@@ -761,3 +678,4 @@ function runCommand(cmd){
     }
 
 }
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='q'){NeoOSAPI.logout();location.href='login.html'}});
