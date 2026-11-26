@@ -76,6 +76,50 @@ href="css/desktop.css">
         </div>
 
     </div>
+    <!-- Desktop Dashboard Widget -->
+    <section class="neo-dashboard" id="neoDashboard" aria-label="Desktop dashboard">
+        <div class="dashboard-top">
+            <div class="dashboard-greeting">
+                <span class="dashboard-eyebrow"><i class="fa-solid fa-sparkles"></i> YOUR WORKSPACE</span>
+                <h1 id="dashboardGreeting">Good evening</h1>
+                <p id="dashboardUser">Welcome back to NeoOS</p>
+            </div>
+            <div class="dashboard-time-card">
+                <div class="dashboard-time" id="dashboardTime">10:45</div>
+                <div class="dashboard-date" id="dashboardDate">Thursday, November 26</div>
+            </div>
+        </div>
+        <div class="dashboard-weather" id="dashboardWeather">
+            <div class="weather-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+            <div class="weather-copy">
+                <span class="weather-location">DEHRADUN, INDIA</span>
+                <strong id="weatherTemp">--°</strong>
+                <span id="weatherDescription">Loading local weather…</span>
+            </div>
+            <div class="weather-extra">
+                <span><i class="fa-solid fa-wind"></i> <b id="weatherWind">--</b> km/h</span>
+                <span><i class="fa-solid fa-droplet"></i> <b id="weatherHumidity">--</b>%</span>
+            </div>
+        </div>
+        <div class="dashboard-quick">
+            <div class="quick-heading">
+                <span>Quick launch</span>
+                <small>Pick up where you left off</small>
+            </div>
+            <div class="quick-launch-grid">
+                <button type="button" class="quick-launch" data-launch="openNotes"><i class="fa-solid fa-note-sticky"></i><span>Notes</span></button>
+                <button type="button" class="quick-launch" data-launch="openCalculator"><i class="fa-solid fa-calculator"></i><span>Calculator</span></button>
+                <button type="button" class="quick-launch" data-launch="openExplorer"><i class="fa-solid fa-folder-open"></i><span>Files</span></button>
+                <button type="button" class="quick-launch" data-launch="openSettings"><i class="fa-solid fa-sliders"></i><span>Settings</span></button>
+            </div>
+        </div>
+        <div class="dashboard-quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <p id="dashboardQuote">Make space for the things that matter.</p>
+            <span>DAILY THOUGHT</span>
+        </div>
+    </section>
+
     <!-- Start Menu -->
 
 <div class="start-menu" id="startMenu">

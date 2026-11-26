@@ -722,3 +722,77 @@ loadCloudFiles();
 // ===== Sign out =====
 const neoLogout = document.getElementById('neoLogout');
 if (neoLogout) neoLogout.addEventListener('click', async () => { startMenu.classList.remove('show'); if (localStorage.getItem('clearNotes') === 'true') { try { const r=await NeoOSAPI.get('/notes'); for(const n of (r.notes||[])) await NeoOSAPI.delete(`/notes/${n._id}`); } catch(_) {} } NeoOSAPI.logout(); location.href='login.html'; });
+
+
+// ===== Desktop dashboard widgets (local clock, date, greeting, weather and shortcuts) =====
+(function initNeoDashboard(){
+    const timeEl=document.getElementById('dashboardTime');
+    const dateEl=document.getElementById('dashboardDate');
+    const greetingEl=document.getElementById('dashboardGreeting');
+    const userEl=document.getElementById('dashboardUser');
+    if(!timeEl||!dateEl||!greetingEl) return;
+
+    function renderDashboardClock(){
+        const now=new Date();
+        timeEl.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+        dateEl.textContent=now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+        const h=now.getHours();
+        greetingEl.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+        const user=JSON.parse(sessionStorage.getItem('neoosUser')||'{}');
+        userEl.textContent=user.name ? `Welcome back, ${user.name}` : 'Welcome back to NeoOS';
+    }
+    renderDashboardClock();
+    setInterval(renderDashboardClock,30000);
+
+    const quotes=[
+        'Make space for the things that matter.',
+        'Small steps every day create big change.',
+        'Focus on progress, not perfection.',
+        'Your next great idea starts here.',
+        'Create a day you are proud of.'
+    ];
+    const quoteEl=document.getElementById('dashboardQuote');
+    if(quoteEl) quoteEl.textContent=quotes[new Date().getDate()%quotes.length];
+
+    document.querySelectorAll('.quick-launch[data-launch]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const target=document.getElementById(btn.dataset.launch);
+            if(target) target.click();
+        });
+    });
+
+    async function loadWeather(){
+        const temp=document.getElementById('weatherTemp');
+        const desc=document.getElementById('weatherDescription');
+        const wind=document.getElementById('weatherWind');
+        const humidity=document.getElementById('weatherHumidity');
+        const icon=document.querySelector('.weather-icon i');
+        try{
+            const response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.3165&longitude=78.0322&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Asia%2FKolkata');
+            if(!response.ok) throw new Error('Weather service unavailable');
+            const data=await response.json();
+            const current=data.current;
+            temp.textContent=Math.round(current.temperature_2m)+'°C';
+            wind.textContent=Math.round(current.wind_speed_10m);
+            humidity.textContent=current.relative_humidity_2m;
+            const code=current.weather_code;
+            let label='Clear sky', iconClass='fa-sun';
+            if(code===0){label='Clear sky';iconClass='fa-sun'}
+            else if([1,2].includes(code)){label='Partly cloudy';iconClass='fa-cloud-sun'}
+            else if(code===3){label='Overcast';iconClass='fa-cloud'}
+            else if([45,48].includes(code)){label='Foggy';iconClass='fa-smog'}
+            else if([51,53,55,56,57].includes(code)){label='Drizzle';iconClass='fa-cloud-rain'}
+            else if([61,63,65,66,67,80,81,82].includes(code)){label='Rain';iconClass='fa-cloud-showers-heavy'}
+            else if([71,73,75,77,85,86].includes(code)){label='Snow';iconClass='fa-snowflake'}
+            else if([95,96,99].includes(code)){label='Thunderstorm';iconClass='fa-cloud-bolt'}
+            desc.textContent=label;
+            if(icon) icon.className='fa-solid '+iconClass;
+        }catch(error){
+            desc.textContent='Weather unavailable right now';
+            temp.textContent='--°';
+            wind.textContent='--';
+            humidity.textContent='--';
+        }
+    }
+    loadWeather();
+})();

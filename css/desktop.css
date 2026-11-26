@@ -1235,3 +1235,66 @@ body {
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
 }
+
+/* ===== NeoOS Desktop Dashboard Widgets ===== */
+.neo-dashboard{
+    position:absolute; top:42px; right:42px; width:min(440px, calc(100vw - 145px));
+    z-index:8; display:flex; flex-direction:column; gap:16px; color:#fff;
+    font-family:'Poppins',sans-serif; animation:neoWidgetIn .7s ease both;
+}
+@keyframes neoWidgetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.dashboard-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:4px 8px 2px}
+.dashboard-eyebrow{font-size:10px;letter-spacing:2px;color:#c9b8ff;font-weight:600}
+.dashboard-eyebrow i{margin-right:6px;color:#a78bfa}
+.dashboard-greeting h1{font-size:clamp(22px,2.3vw,32px);font-weight:600;letter-spacing:-.7px;margin-top:7px}
+.dashboard-greeting p{font-size:12px;color:rgba(255,255,255,.68);margin-top:3px}
+.dashboard-time-card{text-align:right;flex-shrink:0}
+.dashboard-time{font-size:clamp(25px,2.8vw,38px);font-weight:500;letter-spacing:-1px}
+.dashboard-date{font-size:10px;color:rgba(255,255,255,.65);white-space:nowrap}
+.dashboard-weather,.dashboard-quick,.dashboard-quote{
+    border:1px solid rgba(255,255,255,.13);background:rgba(12,15,34,.46);
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border-radius:22px;box-shadow:0 15px 45px rgba(0,0,0,.14)
+}
+.dashboard-weather{display:flex;align-items:center;gap:14px;padding:17px 19px;min-height:112px}
+.weather-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;
+    background:linear-gradient(140deg,rgba(167,139,250,.24),rgba(67,142,255,.16));font-size:25px;color:#c8b5ff}
+.weather-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.weather-location{font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,.62)}
+.weather-copy strong{font-size:27px;line-height:1.1;font-weight:600}
+.weather-copy span:last-child{font-size:11px;color:rgba(255,255,255,.75)}
+.weather-extra{margin-left:auto;display:flex;flex-direction:column;gap:8px;font-size:10px;color:rgba(255,255,255,.75);white-space:nowrap}
+.weather-extra i{width:14px;color:#bba4ff}
+.weather-extra b{font-weight:600;color:white}
+.dashboard-quick{padding:17px 18px}
+.quick-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px}
+.quick-heading span{font-size:13px;font-weight:600}
+.quick-heading small{font-size:10px;color:rgba(255,255,255,.52)}
+.quick-launch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick-launch{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055);border-radius:15px;
+    min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:#fff;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,border-color .2s}
+.quick-launch:hover{transform:translateY(-3px);background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.35)}
+.quick-launch i{font-size:18px;color:#c3a7ff}
+.quick-launch span{font-size:10px;color:rgba(255,255,255,.82)}
+.dashboard-quote{padding:17px 19px 15px;position:relative;overflow:hidden}
+.dashboard-quote>i{color:#ad90ff;font-size:13px}
+.dashboard-quote p{font-size:12px;font-weight:400;margin:7px 0 10px;color:rgba(255,255,255,.9)}
+.dashboard-quote span{font-size:9px;letter-spacing:1.7px;color:rgba(255,255,255,.45)}
+@media(max-width:850px){
+ .neo-dashboard{right:20px;top:25px;width:min(390px,calc(100vw - 125px));gap:11px}
+ .dashboard-top{padding:0 3px}.dashboard-weather{padding:13px 15px;min-height:95px}
+ .dashboard-quick{padding:14px}.dashboard-quote{padding:13px 15px}
+}
+@media(max-width:620px){
+ .neo-dashboard{top:18px;right:12px;width:calc(100vw - 105px);gap:9px}
+ .dashboard-greeting h1{font-size:20px}.dashboard-greeting p{font-size:10px}
+ .dashboard-eyebrow{font-size:8px;letter-spacing:1px}
+ .dashboard-time{font-size:23px}.dashboard-date{font-size:8px}
+ .dashboard-weather{gap:8px;padding:10px}.weather-icon{width:40px;height:40px;font-size:20px}
+ .weather-copy strong{font-size:23px}.weather-copy span:last-child{font-size:9px}
+ .weather-extra{font-size:8px;gap:5px}
+ .quick-launch-grid{gap:5px}.quick-launch{min-height:57px;border-radius:11px}.quick-launch i{font-size:15px}.quick-launch span{font-size:8px}
+ .quick-heading span{font-size:11px}.quick-heading small{font-size:8px}
+ .dashboard-quote p{font-size:10px}
+}
